@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: AuthERP-Service
+  datasource:
+    url: jdbc:postgresql://postgres-db:5432/auth_db_docker
+    username: postgres
+    password: docker_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    open-in-view: false
+
+server:
+  port: 8081
+
+app:
+  jwt:
+    secret: docker-secret-key-change-in-production
+    expiration: 86400000
+    refresh-expiration: 604800000
+
+logging:
+  level:
+    root: INFO
+    vn.aerp.autherpservice: INFO
+
